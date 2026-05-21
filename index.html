@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quillotes Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-main">Quillotes Law</span>
+                <span class="brand-sub">Booking System</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="nav-item active" id="nav-home">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </div>
+
+            <div class="nav-item" id="nav-services">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Services</span>
+            </div>
+
+            <div class="nav-item" id="nav-about">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </div>
+        </div>
+
+        <div class="nav-right">
+
+            <!-- DESKTOP LOGGED OUT -->
+            <div id="logged-out-state">
+                <button class="primary-btn" id="login-trigger">Log In</button>
+            </div>
+
+            <!-- DESKTOP LOGGED IN -->
+            <div id="logged-in-state" style="display: none;">
+                <div class="nav-icon-item">
+                    <button class="icon-btn" id="messages-trigger" title="Appointments" style="border-radius: 12px;">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </button>
+                    <span>Appointments</span>
+                </div>
+
+                <div class="nav-icon-item profile-menu-wrapper">
+                    <button class="icon-btn profile-btn" id="profile-trigger" title="Profile" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-user"></i>
+                    </button>
+                    <span>Profile</span>
+
+                    <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+                        <button class="profile-menu-item" id="edit-profile-trigger" type="button">
+                            <i class="fa-solid fa-user-pen"></i>
+                            Edit Profile
+                        </button>
+
+                        <button class="profile-menu-item logout-item" id="logout-trigger" type="button">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOBILE/TABLET NAV -->
+            <div class="mobile-nav-wrapper">
+
+                <!-- APPOINTMENT ICON -->
+                <button 
+                    class="icon-btn mobile-appointment-btn" 
+                    id="mobile-messages-trigger"
+                    title="Appointments"
+                    style="display: none;"
+                >
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Appointments</span>
+                </button>
+
+                <!-- HAMBURGER -->
+                <button class="hamburger-btn" id="hamburger-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- DROPDOWN -->
+                <div class="mobile-dropdown-menu" id="mobile-dropdown-menu">
+
+                    <!-- LOGGED OUT MENU -->
+                    <div id="mobile-logged-out-menu">
+
+                        <button class="mobile-menu-item active" id="mobile-nav-home">
+                            Home
+                        </button>
+
+                        <button class="mobile-menu-item" id="mobile-nav-services">
+                            Services
+                        </button>
+
+                        <button class="mobile-menu-item" id="mobile-nav-about">
+                            About
+                        </button>
+
+                        <button class="mobile-menu-item" id="mobile-login-trigger">
+                            Log In
+                        </button>
+
+                    </div>
+
+                    <!-- LOGGED IN MENU -->
+                    <div id="mobile-logged-in-menu" style="display: none;">
+
+                        <button class="mobile-menu-item" id="mobile-profile-trigger">
+                            Edit Profile
+                        </button>
+
+                        <button class="mobile-menu-item active" id="mobile-nav-home-auth">
+                            Home
+                        </button>
+
+                        <button class="mobile-menu-item" id="mobile-nav-services-auth">
+                            Services
+                        </button>
+
+                        <button class="mobile-menu-item" id="mobile-nav-about-auth">
+                            About
+                        </button>
+
+                        <button class="mobile-menu-item logout-item" id="mobile-logout-trigger">
+                            Log out
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="home-hero" id="home-page">
+
+            <div class="hero-text-wrapper">
+
+                <span class="hero-badge">
+                    <i class="fa-solid fa-award"></i>
+                    Professional Legal Services
+                </span>
+
+                <h1>Quillotes Law<br>Online Appointment</h1>
+
+                <div class="hero-description">
+                    <p>
+                        Quillotes Law Online Appointment is a web-based scheduling system designed to help Atty. Balvin C. Quillotes manage client appointments in a more organized and efficient way.
+                    </p>
+
+                    <p>
+                        Learn about the attorney’s background, discover specialized legal services, and book your consultation through our dedicated online portal.
+                    </p>
+                </div>
+
+                <button class="primary-btn appoint-btn">
+                    Book Now →
+                </button>
+
+                <button class="secondary-btn learn-more-hero">
+                    Learn More
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="services-page" style="display: none;">
+
+            <div class="services-header">
+                <h2>Our Legal Services</h2>
+                <p>Select a service to learn more and book an appointment.</p>
+            </div>
+            
+            <div class="accordion-container">
+
+                <div class="accordion-item">
+
+                    <button class="accordion-header">
+                        Legal Consultation
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </button>
+
+                    <div class="accordion-content">
+
+                        <div class="accordion-inner">
+
+                            <p>
+                                Giving legal advice about rights, responsibilities, and possible actions.
+                            </p>
+
+                            <button class="primary-btn">Book Now</button>
+                            <button class="secondary-btn">Learn More</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="accordion-item">
+
+                    <button class="accordion-header">
+                        Notarial Services
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </button>
+
+                    <div class="accordion-content">
+
+                        <div class="accordion-inner">
+
+                            <p>
+                                Notarizing documents like affidavits, deeds, and sworn statements.
+                            </p>
+
+                            <button class="primary-btn">Book Now</button>
+                            <button class="secondary-btn">Learn More</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="modal-overlay">
+
+        <div class="modal-content card">
+
+            <span class="close-modal" id="close-modal">&times;</span>
+
+            <div id="login-container">
+
+                <div class="card-header">
+                    <h2>Log In</h2>
+
+                    <p class="need-login-text">
+                        You need to be logged in to book an Appointment
+                    </p>
+                </div>
+
+                <form class="auth-form" id="login-form">
+
+                    <div id="login-error" class="error-message">
+                        Wrong password or email
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" id="login-email" placeholder="Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn full-width">
+                        Log In
+                    </button>
+
+                </form>
+
+                <p class="toggle-text">
+                    New here?
+                    <a href="#" id="to-signup">Sign Up</a>
+                </p>
+
+            </div>
+
+            <div id="signup-container" style="display: none;">
+
+                <div class="card-header">
+
+                    <h2>Sign Up</h2>
+
+                    <p class="need-login-text">
+                        You need to Signup first to make an Account
+                    </p>
+
+                </div>
+
+                <form class="auth-form" id="signup-form">
+
+                    <div id="signup-error" class="error-message">
+                        This email is already registered
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" id="signup-username" placeholder="Username" required>
+                        <div id="username-status" class="username-status"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn full-width">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="toggle-text">
+                    Already have an account?
+                    <a href="#" id="to-login">Log In</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- APPOINTMENTS PANEL -->
+    <div id="messages-panel" class="messages-panel">
+
+        <div class="messages-header">
+
+            <div>
+                <h3>Appointments</h3>
+                <p>Appointments record</p>
+            </div>
+
+            <div class="messages-controls">
+                <button class="ctrl-btn" title="Expand"></button>
+                <button class="ctrl-btn" id="close-messages" title="Close">✖</button>
+            </div>
+
+        </div>
+
+        <div class="messages-search-container">
+
+            <div class="messages-search">
+                <button type="button" id="appointment-all-filter" class="appointment-all-filter">
+                    All
+                </button>
+
+                <select id="appointment-month-filter" aria-label="Filter appointments by month">
+                    <option value="">Month</option>
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+
+                <select id="appointment-year-filter" aria-label="Filter appointments by year">
+                    <option value="">Year</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="messages-empty-state" class="messages-empty-state">
+            <button id="book-now-msg-btn" class="book-now-msg-btn">
+                Book Now
+            </button>
+        </div>
+
+        <div id="messages-list" class="messages-list"></div>
+
+    </div>
+
+    <!-- APPOINTMENT DETAIL MODAL -->
+    <div id="appointment-detail-modal" class="modal-overlay" style="display: none;">
+
+        <div class="modal-content card appointment-detail-card">
+
+            <span class="close-modal" id="close-appointment-detail-modal">&times;</span>
+
+            <div class="card-header">
+
+                <h2>Appointment Details</h2>
+
+            </div>
+
+            <div class="appointment-detail-list">
+
+                <div class="appointment-reference-number">
+                    <span>Reference Number</span>
+                    <strong id="detail-appointment-id">APT-20260518</strong>
+                </div>
+
+                <div class="appointment-detail-group">
+                    <h3>Details</h3>
+
+                    <div class="appointment-detail-fields">
+                        <div class="appointment-detail-line">
+                            <span>Status:</span>
+                            <strong id="detail-status" class="appointment-status-badge pending">Pending</strong>
+                        </div>
+
+                        <div class="appointment-detail-line">
+                            <span>Time:</span>
+                            <strong id="detail-time">2:30 PM</strong>
+                        </div>
+
+                        <div class="appointment-detail-line">
+                            <span>Date:</span>
+                            <strong id="detail-date">May 18, 2026</strong>
+                        </div>
+
+                        <div class="appointment-detail-line">
+                            <span>Location:</span>
+                            <strong id="detail-location">Juan Luna St., Tacloban City</strong>
+                        </div>
+                    </div>
+
+                    <div class="appointment-purpose-block">
+                        <span>Purpose:</span>
+                        <strong id="detail-purpose">Legal consultation regarding documentation and legal concerns.</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="appointment-request-block">
+                <h3>Request</h3>
+
+                <div class="appointment-detail-actions">
+
+                    <button class="reschedule">
+                        Reschedule
+                    </button>
+
+                    <button class="cancel">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- APPOINTMENT FORM MODAL -->
+    <div 
+        id="appointment-modal" 
+        class="modal-overlay" 
+        style="display: none; align-items: flex-start; overflow-y: auto; padding: 40px 0;"
+    >
+
+        <div class="modal-content card" style="max-width: 700px; margin: auto;">
+
+            <span class="close-modal" id="close-appointment-modal">&times;</span>
+
+            <div class="card-header">
+
+                <h2>Appointment Form</h2>
+
+                <p>
+                    Please fill out the form below to book your Appointment
+                </p>
+
+            </div>
+
+            <form id="appointment-form" class="auth-form">
+
+                <!-- SECTION 1 -->
+                <div class="form-section">
+
+                    <h3 class="section-title">
+                        1. Personal Information
+                    </h3>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="apt-name" placeholder="Juan Dela Cruz" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="apt-email" placeholder="juan@example.com" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" id="apt-phone" placeholder="0912 345 6789" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Home Address *</label>
+                            <input type="text" id="apt-address" placeholder="Street, City, Province" required>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SECTION 2 -->
+                <div class="form-section">
+
+                    <h3 class="section-title">
+                        2. Appointment Details
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label>Legal Service Needed *</label>
+
+                        <select id="apt-service" required>
+                            <option value="" disabled selected>Select a service</option>
+                            <option value="Legal Consultation">Legal Consultation</option>
+                            <option value="Notarial Services">Notarial Services</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Preferred Appointment Date (Select exactly 3) *
+                        </label>
+
+                        <div class="date-picker-container">
+
+                            <input type="date" id="date-input" class="date-input">
+
+                            <button 
+                                type="button" 
+                                id="add-date-btn" 
+                                class="secondary-btn" 
+                                style="margin: 0; height: 45px;"
+                            >
+                                Add Date
+                            </button>
+
+                        </div>
+
+                        <div id="selected-dates-container" class="selected-dates-list"></div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Preferred Appointment Time *</label>
+                            <input type="time" id="apt-time" required>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Choose an Office *</label>
+
+                            <select id="apt-office" required>
+                                <option value="" disabled selected>Select Location</option>
+                                <option value="Juan Luna St., Tacloban City">
+                                    Juan Luna St., Tacloban City
+                                </option>
+                                <option value="Brgy. Elegre, Dulag, Leyte">
+                                    Brgy. Elegre, Dulag, Leyte
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SECTION 3 -->
+                <div class="form-section">
+
+                    <h3 class="section-title">
+                        3. Proof of Identity
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label>Type of Identification *</label>
+
+                        <select id="apt-id-type" required>
+                            <option value="" disabled selected>Select ID Type</option>
+                            <option value="Passport">Passport</option>
+                            <option value="Driver’s License">Driver’s License</option>
+                            <option value="National ID">National ID</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                    </div>
+
+                    <div id="id-upload-container" class="form-group" style="display: none;">
+
+                        <label>Upload Proof of Identity *</label>
+
+                        <p class="upload-hint">
+                            Please provide a clear scan or photo of your selected ID.
+                        </p>
+
+                        <div class="modern-upload-box" id="id-upload-box">
+
+                            <input 
+                                type="file" 
+                                id="apt-id-file" 
+                                hidden 
+                                accept=".jpg,.png,.pdf"
+                            >
+
+                            <div class="upload-content">
+
+                                <i class="fa-solid fa-id-card upload-icon"></i>
+
+                                <p>
+                                    <strong>Click to upload ID</strong>
+                                    or drag and drop
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div id="id-file-list" class="file-preview-list"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-section confirmation-section">
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox" id="apt-confirm" required>
+
+                        I confirm that the information provided is accurate. *
+
+                    </label>
+
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="primary-btn full-width" 
+                    style="margin-top: 20px;"
+                >
+                    Submit Appointment Request
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
